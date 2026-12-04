@@ -4,7 +4,12 @@ var definirAlumno = require('./models/alumno');
 var conexion = new Sequelize('proyectoAW', 'LcM4cwGqAU7SJ8X.root', 'GvLl8JBECo58tGOf', {
     host: 'gateway01.us-west-2.prod.aws.tidbcloud.com',
     port: 4000,
-    dialect: 'mysql'
+    dialectOptions: {
+ssl: {
+minVersion: 'TLSv1.2',
+rejectUnauthorized: true
+    }
+    }
 });
 
 var Alumno = definirAlumno(conexion);
