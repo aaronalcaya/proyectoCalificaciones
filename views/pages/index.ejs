@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container mt-4">
+            <%- include('../secciones/menu'); %>
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h1>Inicio - Control de Calificaciones</h1>
+                </div>
+                <div class="card-body">
+                    <p>Selecciona una opción para comenzar:</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a class="btn btn-primary btn-lg" href="/listarAlumnos">Ver alumnos</a>
+                        <a class="btn btn-success btn-lg" href="/insertarAlumno">Registrar alumnos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

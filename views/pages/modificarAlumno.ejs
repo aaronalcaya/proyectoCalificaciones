@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Control de Calificaciones</h1>
+
+            <div class="row mt-4">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <% if (error) { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <form action="/modificarAlumno" method="post">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Modificar Alumno</h2>
+                            </div>
+                            <div class="card-body">
+                                <label class="form-label">ID</label>
+                                <input type="text" class="form-control" name="id" id="id"
+                                    value="<%= alumno.id %>" readonly />
+                                <br />
+
+                                <label class="form-label">Matrícula</label>
+                                <input type="text" class="form-control" name="matricula" id="matricula"
+                                    value="<%= alumno.matricula %>" required />
+                                <br />
+
+                                <label class="form-label">Unidad 1</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad1" id="unidad1" value="<%= alumno.unidad1 ?? '' %>" />
+                                <br />
+
+                                <label class="form-label">Unidad 2</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad2" id="unidad2" value="<%= alumno.unidad2 ?? '' %>" />
+                                <br />
+
+                                <label class="form-label">Unidad 3</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad3" id="unidad3" value="<%= alumno.unidad3 ?? '' %>" />
+                                <br />
+
+                                <label class="form-label">Promedio final (no modificable)</label>
+                                <input type="text" class="form-control" value="<%= alumno.promedio %>" readonly disabled />
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarAlumnos">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

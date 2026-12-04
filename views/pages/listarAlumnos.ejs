@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Control de Calificaciones</h1>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <% if (error) { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <div class="mb-3 d-flex gap-2">
+                        <a class="btn btn-secondary" href="/">Inicio</a>
+                        <a class="btn btn-primary" href="/insertarAlumno">Registrar alumno</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Listado de Alumnos</h2>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Matrícula</th>
+                                        <th>Unidad 1</th>
+                                        <th>Unidad 2</th>
+                                        <th>Unidad 3</th>
+                                        <th>Promedio Final</th>
+                                        <th>Editar</th>
+                                        <th>Eliminar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% alumnos.forEach(function (alumno) { %>
+                                        <tr class="align-middle">
+                                            <td><%= alumno.id %></td>
+                                            <td><%= alumno.matricula %></td>
+                                            <td><%= alumno.unidad1 ?? '-' %></td>
+                                            <td><%= alumno.unidad2 ?? '-' %></td>
+                                            <td><%= alumno.unidad3 ?? '-' %></td>
+                                            <td><strong><%= alumno.promedio %></strong></td>
+                                            <td>
+                                                <a class="btn btn-warning" href="/buscarAlumno/<%= alumno.id %>">
+                                                    Editar
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-danger"
+                                                   href="/eliminarAlumno/<%= alumno.id %>"
+                                                   onclick="return confirm('¿Seguro que deseas eliminar al alumno con matrícula <%= alumno.matricula %>?');">
+                                                    Eliminar
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

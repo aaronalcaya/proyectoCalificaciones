@@ -1,0 +1,19 @@
+{
+  "name": "proyectoaw",
+  "version": "1.0.0",
+  "description": "Sistema sencillo para la administración de alumnos y su respetivas calificaciones",
+  "author": "Aarón A.R., Cristopher, Ángel",
+  "type": "commonjs",
+  "main": "conexion.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1",
+    "sequelize": "^6.37.8",
+    "sql2": "^0.0.1"
+  }
+}

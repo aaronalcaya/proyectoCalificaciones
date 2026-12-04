@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Control de Calificaciones</h1>
+
+            <div class="row mt-4">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <% if (error) { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <form action="/guardarAlumno" method="post">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Registrar Alumno</h2>
+                            </div>
+                            <div class="card-body">
+                                <label class="form-label">Matrícula</label>
+                                <input type="text" class="form-control" name="matricula" id="matricula"
+                                    value="<%= valores.matricula || '' %>"
+                                    placeholder="Matrícula del alumno" required />
+                                <br />
+
+                                <label class="form-label">Unidad 1 (al menos 1 unidad es obligatoria)</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad1" id="unidad1" value="<%= valores.unidad1 || '' %>"
+                                    placeholder="Calificación Unidad 1" />
+                                <br />
+
+                                <label class="form-label">Unidad 2 (al menos 1 unidad es obligatoria)</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad2" id="unidad2" value="<%= valores.unidad2 || '' %>"
+                                    placeholder="Calificación Unidad 2" />
+                                <br />
+
+                                <label class="form-label">Unidad 3 (al menos 1 unidad es obligatoria)</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control"
+                                    name="unidad3" id="unidad3" value="<%= valores.unidad3 || '' %>"
+                                    placeholder="Calificación Unidad 3" />
+                                <br />
+
+                                <label class="form-label">Promedio final (calculado automáticamente)</label>
+                                <input type="text" class="form-control" value="Se calcula al guardar" readonly disabled />
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/">Inicio</a>
+                                <a class="btn btn-outline-secondary" href="/listarAlumnos">Ver alumnos</a>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>
